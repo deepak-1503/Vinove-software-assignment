@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vetted engineers in your team. Get a shortlist in 48 hours. Your roadmap, architecture and code reviews stay with your team.">
+  <title>Vetted Engineers in Your Team | ValueCoders</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- ASSUMPTION: closest Google Font match to the Figma type. See README. -->
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Icon sprite. Inline so glyphs inherit currentColor and cost no request.
+       Outline icons share a 24x24 box; brand marks are filled paths. -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l2.8 2.5L7 14.5M13 14.5h4"/>
+    </symbol>
+
+    <symbol id="i-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5 3l1.6 1.6M13.9 4.6L15.5 3M9.3 7.5v-.8a2.7 2.7 0 015.4 0v.8"/>
+      <path d="M12 20.5c-3 0-5.4-2.4-5.4-5.4v-2.7a3.6 3.6 0 013.6-3.6h3.6a3.6 3.6 0 013.6 3.6v2.7c0 3-2.4 5.4-5.4 5.4z"/>
+      <path d="M6.9 11.4A3.3 3.3 0 013.6 8.1M6.6 15H3.3M4 20.5a3.3 3.3 0 013.1-3.3M17.1 11.4a3.3 3.3 0 003.3-3.3M17.4 15h3.3M20 20.5a3.3 3.3 0 00-3.1-3.3"/>
+    </symbol>
+
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.5 16.9v2.8a1.9 1.9 0 01-2.1 1.9 18.8 18.8 0 01-8.2-2.9 18.5 18.5 0 01-5.7-5.7A18.8 18.8 0 012.6 4.7 1.9 1.9 0 014.5 2.6h2.8a1.9 1.9 0 011.9 1.6c.12.91.34 1.8.66 2.66a1.9 1.9 0 01-.43 2L8.3 10.1a15.2 15.2 0 005.7 5.7l1.2-1.2a1.9 1.9 0 012-.43c.86.32 1.75.54 2.66.66a1.9 1.9 0 011.64 1.9z"/>
+    </symbol>
+
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6 9-6"/>
+    </symbol>
+
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.79.97-.97 1.17-.18.2-.35.22-.65.07-.3-.15-1.13-.42-2.15-1.33-.79-.71-1.33-1.58-1.48-1.88-.15-.3-.02-.47.13-.62.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.03 1-1.03 2.45 0 1.44 1.06 2.84 1.2 3.04.15.2 2.07 3.17 5.02 4.32 2.45.96 2.95.77 3.48.72.53-.05 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 01-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 01-1.44-5.01c0-5.18 4.22-9.4 9.41-9.4a9.34 9.34 0 016.65 2.76 9.34 9.34 0 012.75 6.65c0 5.19-4.22 9.41-9.4 9.41zM20.46 3.49A11.75 11.75 0 0012.03 0C5.55 0 .29 5.26.28 11.73c0 2.07.54 4.09 1.57 5.87L.16 24l6.55-1.72a11.7 11.7 0 005.32 1.36h.01c6.47 0 11.74-5.26 11.74-11.73a11.66 11.66 0 00-3.32-8.42z"/>
+    </symbol>
+
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.5 3.5h9v5a4.5 4.5 0 01-9 0v-5z"/><path d="M7.5 5H5a2 2 0 000 4h2.6M16.5 5H19a2 2 0 010 4h-2.6"/>
+      <path d="M12 13v3.5M10 16.5h4l.5 4h-5zM9 20.5h6"/>
+    </symbol>
+
+    <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="9" r="5.5"/><path d="M8.2 13.7L6.5 21l5.5-3 5.5 3-1.7-7.3"/>
+    </symbol>
+
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15.5 20.5v-1.8a3.6 3.6 0 00-3.6-3.6H6.1a3.6 3.6 0 00-3.6 3.6v1.8"/><circle cx="9" cy="7.5" r="3.5"/>
+      <path d="M21.5 20.5v-1.8a3.6 3.6 0 00-2.7-3.48M16 4.2a3.5 3.5 0 010 6.6"/>
+    </symbol>
+
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 21.6v-8.1h2.8l.42-3.25H13.6V8.2c0-.94.26-1.58 1.62-1.58h1.73V3.72a23.3 23.3 0 00-2.52-.13c-2.5 0-4.2 1.52-4.2 4.32v2.41H7.4v3.25h2.83v8.1z"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 24 24"><path fill="currentColor" d="M22.6 5.9a8.4 8.4 0 01-2.1.6 4.1 4.1 0 001.8-2.26c-.79.47-1.66.8-2.6 1a4.1 4.1 0 00-6.98 3.73A11.63 11.63 0 013.3 4.6a4.1 4.1 0 001.27 5.47 4.1 4.1 0 01-1.85-.51v.05a4.1 4.1 0 003.28 4.02 4.1 4.1 0 01-1.85.07 4.1 4.1 0 003.83 2.85 8.2 8.2 0 01-6.06 1.7 11.6 11.6 0 006.28 1.84c7.53 0 11.64-6.24 11.64-11.65v-.53a8.3 8.3 0 002.03-2.1z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 5.5a2 2 0 11-4 0 2 2 0 014 0zM6.7 8.9H3.2v11.6h3.5zm5.6 0H8.9v11.6h3.4v-6.1c0-3.2 4.15-3.46 4.15 0v6.1h3.45v-7.3c0-5.4-6.13-5.2-7.6-2.55z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.6c2.4 0 2.68.01 3.62.05 2.44.11 3.58 1.27 3.69 3.69.04.94.05 1.22.05 3.61s-.01 2.68-.05 3.62c-.11 2.42-1.25 3.58-3.69 3.69-.94.04-1.22.05-3.62.05s-2.68-.01-3.62-.05c-2.44-.11-3.58-1.27-3.69-3.69-.04-.94-.05-1.23-.05-3.62s.01-2.67.05-3.61c.11-2.42 1.25-3.58 3.69-3.69C9.32 4.61 9.6 4.6 12 4.6zm0-1.6c-2.44 0-2.75.01-3.71.05-3.27.15-5.09 1.96-5.24 5.24C3.01 9.25 3 9.56 3 12s.01 2.75.05 3.71c.15 3.27 1.96 5.09 5.24 5.24.96.04 1.27.05 3.71.05s2.75-.01 3.71-.05c3.27-.15 5.09-1.96 5.24-5.24.04-.96.05-1.27.05-3.71s-.01-2.75-.05-3.71c-.15-3.27-1.96-5.09-5.24-5.24C14.75 3.01 14.44 3 12 3zm0 4.38a4.62 4.62 0 100 9.24 4.62 4.62 0 000-9.24zm0 7.62a3 3 0 110-6 3 3 0 010 6zm4.8-8.88a1.08 1.08 0 100 2.16 1.08 1.08 0 000-2.16z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 00-1.77-1.78C18.27 5 12 5 12 5s-6.27 0-7.83.42A2.5 2.5 0 002.4 7.2C2 8.77 2 12 2 12s0 3.23.4 4.8a2.5 2.5 0 001.77 1.78C5.73 19 12 19 12 19s6.27 0 7.83-.42A2.5 2.5 0 0021.6 16.8C22 15.23 22 12 22 12s0-3.23-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================= HEADER ======================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="shell header__inner">
+      <a class="brand" href="#top" aria-label="ValueCoders home">
+        <img src="assets/img/logo.svg" alt="" width="40" height="30">
+        <span class="brand__text">
+          <span class="brand__name">Value<em>Coders</em><sup>&trade;</sup></span>
+          <span class="brand__tag">Engineering Velocity</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#engagement">Service</a></li>
+          <li><a class="nav__link" href="#models">Solutions</a></li>
+          <li><a class="nav__link" href="#how">Hire &amp; Teams</a></li>
+          <li><a class="nav__link" href="#proof">Company</a></li>
+        </ul>
+
+        <form class="search" role="search" onsubmit="return false">
+          <svg class="search__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="search" aria-label="Search" placeholder="Search or describe wh...">
+          <kbd>&#8984; K</kbd>
+        </form>
+
+        <a class="btn btn--amber" href="#consult">Get an Estimate
+          <span class="btn__circle" aria-hidden="true"><span class="ico-arrow"></span></span>
+        </a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" type="button"
+              aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="top">
+      <div class="hero__deco" aria-hidden="true"></div>
+      <div class="shell hero__inner">
+
+        <div class="hero__copy">
+          <p class="pill">
+            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            4.8/5 on Clutch &middot; 200+ reviews
+          </p>
+
+          <h1 class="hero__title">Vetted Engineers<br>in <em>Your Team</em></h1>
+
+          <p class="hero__lead">
+            Need more engineering capacity but don't want another three-month hiring
+            cycle? Get a vetted shortlist in 48 hours. Your roadmap, architecture, sprint
+            planning, and code reviews stay with your team while we handle hiring,
+            employment, replacements, and staffing.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#consult">Talk to Us <span class="ico-arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--outline-light" href="#consult">Book a Call <span class="ico-arrow" aria-hidden="true"></span></a>
+          </div>
+
+          <!-- Built in markup rather than as <img> SVGs: an SVG loaded through
+               <img> is a sandboxed document that cannot reach the page's webfont,
+               so the badges were falling back to Arial on a white card. As markup
+               they take Figtree and sit on the hero ground. -->
+          <ul class="partners">
+            <li class="pb">
+              <span class="pb__ms" aria-hidden="true"></span>
+              <span class="pb__stack"><b>Microsoft</b><small>Silver Partner</small></span>
+            </li>
+            <li class="pb pb--aws">
+              <span class="pb__row">
+                <span class="pb__aws">aws</span>
+                <small>partner<br>network</small>
+              </span>
+              <span class="pb__stack pb__stack--rule"><b>Select</b><small>Technology Partner</small></span>
+            </li>
+            <li class="pb pb--google">
+              <span class="pb__cap">Partner</span>
+              <span class="pb__g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b> <small>Cloud</small></span>
+            </li>
+            <li class="pb pb--clutch">
+              <small>Rate on</small>
+              <span class="pb__row pb__row--base"><b class="pb__clutch">Clutch</b><span class="pb__num">4.8</span></span>
+              <span class="stars stars--amber" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__media">
+          <span class="hero__orb" aria-hidden="true"></span>
+          <span class="hero__shape hero__shape--tri-a"  aria-hidden="true"></span>
+          <span class="hero__shape hero__shape--tri-b"  aria-hidden="true"></span>
+          <span class="hero__shape hero__shape--ring-a" aria-hidden="true"></span>
+          <span class="hero__shape hero__shape--ring-b" aria-hidden="true"></span>
+          <span class="hero__shape hero__dots"          aria-hidden="true"></span>
+
+          <img class="hero__photo" src="assets/img/hero-engineer.webp" alt="Engineer working on a laptop" width="960" height="1180" fetchpriority="high">
+
+          <div class="float float--team">
+            <img class="avatars" src="assets/img/avatars.png" alt="" width="133" height="52">
+            <p class="float__num">675+</p>
+            <p class="float__label">Employees<br>Contributing To<br>Our Growth</p>
+          </div>
+
+          <div class="float float--chip float--quality">
+            <span class="float__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-terminal"/></svg></span>
+            <div>
+              <p class="float__title">Code Quality</p>
+              <span class="stars stars--sm" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+          </div>
+
+          <div class="float float--chip float--debug">
+            <span class="float__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-bug"/></svg></span>
+            <div>
+              <p class="float__title">Debuggability</p>
+              <span class="stars stars--sm" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================= MARQUEE ======================= -->
+    <div class="marquee" aria-label="Key facts">
+      <div class="marquee__track" id="marqueeTrack">
+        <ul class="marquee__list">
+          <li>10-Day Replacement Guarantee</li>
+          <li>Profiles in 48 Hours</li>
+          <li>94% On-Time Delivery</li>
+          <li>2,500+ Projects Delivered</li>
+          <li>675+ Engineers Active</li>
+          <li>4.8&#9733; on Clutch</li>
+          <li>20+ Years in Software Development</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ======================= TRUSTED BY ======================= -->
+    <section class="trusted">
+      <div class="shell">
+        <h2 class="trusted__title">Trusted by startups and Fortune <em>500+</em> companies</h2>
+        <ul class="trusted__logos">
+          <li><img src="assets/img/client-yale.png" alt="Yale University" width="440" height="200" loading="lazy"></li>
+          <li><img src="assets/img/client-kuwait-police.png" alt="Kuwait Police" width="440" height="200" loading="lazy"></li>
+          <li><img src="assets/img/client-dubai-police.png" alt="Dubai Police" width="440" height="200" loading="lazy"></li>
+          <li><img src="assets/img/client-panasonic.png" alt="Panasonic" width="440" height="200" loading="lazy"></li>
+          <li><img src="assets/img/client-infosys.png" alt="Infosys" width="440" height="200" loading="lazy"></li>
+          <li><img src="assets/img/client-kia.png" alt="Kia" width="440" height="200" loading="lazy"></li>
+          <li><img src="assets/img/client-hitachi.png" alt="Hitachi" width="440" height="200" loading="lazy"></li>
+          <li><img src="assets/img/client-orange.png" alt="Orange Business Services" width="440" height="200" loading="lazy"></li>
+          <li><img src="assets/img/client-who.png" alt="World Health Organization" width="440" height="200" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= THE ENGAGEMENT ======================= -->
+    <section class="section engagement" id="engagement">
+      <div class="shell engagement__grid">
+        <div>
+          <p class="eyebrow">The Engagement</p>
+          <h2 class="h2">You need engineers who fit into your team, not another team to manage.</h2>
+          <p class="lead">
+            Your engineers shouldn't have to adapt to someone else's methods. Augmented
+            engineers join your standups, work from your backlog, commit to your
+            repositories, and follow your release process. They work like engineers
+            you've hired, not a separate vendor operating alongside you.
+          </p>
+        </div>
+
+        <aside class="define">
+          <h3 class="define__title">What is staff augmentation?</h3>
+          <p>
+            Staff augmentation is an engagement model where pre-vetted engineers join
+            your existing team under your management, processes, and tools. The vendor
+            handles employment, payroll, HR compliance, and replacement SLA. Your sprint
+            board doesn't change. Your release process doesn't change. The only
+            difference is additional engineering capacity.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= HOW IT WORKS ======================= -->
+    <section class="how" id="how">
+      <div class="how__deco" aria-hidden="true"></div>
+      <div class="shell how__grid">
+        <div class="how__copy">
+          <p class="eyebrow eyebrow--light">How it works</p>
+          <h2 class="h2 h2--light">Individuals, pairs, or small groups &ndash; on your tools, your cadence</h2>
+          <p class="lead lead--light">
+            Your engineering process stays the same. The only thing that changes is who
+            joins your team. You manage delivery. We handle employment, HR, and
+            replacements while engineers work inside your existing workflows.
+          </p>
+        </div>
+
+        <div class="how__panel" id="howAccordion">
+          <div class="hacc hacc--static">
+            <h3 class="hacc__title">Team Composition</h3>
+            <div class="hacc__body">
+              <p>
+                Individuals, pairs, or small groups of 3&ndash;5. Each engineer is matched
+                to your stack - Java/Spring Boot, <a href="#consult">Python</a>,
+                <a href="#consult">React</a>, <a href="#consult">Node.js</a>,
+                <a href="#consult">Data Engineering</a>, QA Automation, or
+                <a href="#consult">DevOps/Cloud</a>. Start with one engineer or add a
+                small group. Scale capacity as your roadmap grows.
+              </p>
+            </div>
+          </div>
+
+          <div class="hacc">
+            <button class="hacc__btn" type="button" aria-expanded="false">
+              <span class="hacc__title">Governance</span>
+              <span class="hacc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="hacc__body">
+              <p>
+                You run sprint planning, standups and reviews exactly as you do today.
+                Engineers report into your PM and follow your rituals. We stay out of
+                the delivery path and handle the employment relationship only.
+              </p>
+            </div>
+          </div>
+
+          <div class="hacc">
+            <button class="hacc__btn" type="button" aria-expanded="false">
+              <span class="hacc__title">Billing</span>
+              <span class="hacc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="hacc__body">
+              <p>
+                Per-engineer and billed monthly, with no long-term commitment beyond the
+                three-month minimum. Scale up or down as priorities change.
+              </p>
+            </div>
+          </div>
+
+          <div class="hacc">
+            <button class="hacc__btn" type="button" aria-expanded="false">
+              <span class="hacc__title">Ramp Speed</span>
+              <span class="hacc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="hacc__body">
+              <p>
+                Shortlist in 48 hours, interviews on day 3&ndash;4, and a first pull
+                request inside the opening week. A full Delivery Pod is operational in
+                under two weeks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ENGAGEMENT MODELS TABLE ======================= -->
+    <section class="section models" id="models">
+      <div class="shell">
+        <header class="section__head">
+          <h2 class="h2">Which Engagement Model Fits Your Situation?</h2>
+          <p class="lead">
+            Staff augmentation is not the right model for every buyer. Use this
+            comparison to determine which engagement model best matches your delivery
+            needs.
+          </p>
+        </header>
+
+        <div class="table-wrap">
+          <table class="ctable">
+            <caption class="sr-only">Comparison of Team Extension, Delivery Pods and Development Centres</caption>
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col" class="is-featured">Team Extension</th>
+                <th scope="col">Delivery Pods</th>
+                <th scope="col">Development Centres</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Team management</th>
+                <td class="is-featured">You manage directly</td>
+                <td>ValueCoders manages pod</td>
+                <td>You manage, VC handles ops</td>
+              </tr>
+              <tr>
+                <th scope="row">Governance structure</th>
+                <td class="is-featured">Your PM, your rituals</td>
+                <td>VC sprint governance + metrics</td>
+                <td>Your brand and standards</td>
+              </tr>
+              <tr>
+                <th scope="row">Billing model</th>
+                <td class="is-featured">Per-engineer, monthly</td>
+                <td>Monthly pod rate</td>
+                <td>Cost-plus or managed</td>
+              </tr>
+              <tr>
+                <th scope="row">Ramp speed</th>
+                <td class="is-featured">Per-engineer, monthly</td>
+                <td>1&ndash;2 week pod formation</td>
+                <td>4&ndash;6 week centre setup</td>
+              </tr>
+              <tr>
+                <th scope="row">Minimum commitment</th>
+                <td class="is-featured">3 months</td>
+                <td>3 months</td>
+                <td>12 months</td>
+              </tr>
+            </tbody>
+          </table>
+          <span class="ctable__marker" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PROCESS ======================= -->
+    <section class="section process" id="process">
+      <div class="shell">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow">Onboarding to ongoing</p>
+            <h2 class="h2">From brief to contributing engineer in five working days</h2>
+          </div>
+          <p class="lead">
+            The process is designed around one constraint: your team's continuity.
+            Engineers join your workflows - not the other way around.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <p class="step__kicker">Day 0</p>
+            <div class="step__line"><p class="step__num">01</p></div>
+            <h3 class="step__title">Submit a brief</h3>
+            <p class="step__text">Role, stack, seniority, timezone preference, and any team context you want us to match on. It takes 15 minutes. We ask clarifying questions on the same call.</p>
+          </li>
+          <li class="step">
+            <p class="step__kicker">48 Hours</p>
+            <div class="step__line"><p class="step__num">02</p></div>
+            <h3 class="step__title">Receive shortlist</h3>
+            <p class="step__text">Two to three anonymised profiles within 48 hours: experience summary, stack depth, a delivery outcome from a comparable engagement, and availability date. You review, shortlist, and interview whomever you want.</p>
+          </li>
+          <li class="step">
+            <p class="step__kicker">Day 3&ndash;4</p>
+            <div class="step__line"><p class="step__num">03</p></div>
+            <h3 class="step__title">Interview and select</h3>
+            <p class="step__text">Standard technical interview. Your format, your questions. No intermediaries on the call. If none of the first round fit, we re-shortlist at no additional cost.</p>
+          </li>
+          <li class="step">
+            <p class="step__kicker">Week 1</p>
+            <div class="step__line"><p class="step__num">04</p></div>
+            <h3 class="step__title">Structured onboarding week</h3>
+            <p class="step__text">Day 1: repository and environment access, codebase walkthrough. Day 2&ndash;3: architecture context with your tech lead. Day 4&ndash;5: first PR submitted.</p>
+          </li>
+          <li class="step">
+            <p class="step__kicker">Ongoing</p>
+            <div class="step__line"><p class="step__num">05</p></div>
+            <h3 class="step__title">Ongoing cadence</h3>
+            <p class="step__text">Daily standups in your timezone. Async updates via your preferred channel (Slack, Teams, Linear). 90-day checkpoint with your AM and the engineer&mdash;covers technical alignment, capacity utilisation, and any fit adjustments before they become issues.</p>
+          </li>
+          <li class="step">
+            <p class="step__kicker">&lt;2 Weeks, Guaranteed</p>
+            <div class="step__line"><p class="step__num">06</p></div>
+            <h3 class="step__title">Replacement guarantee</h3>
+            <p class="step__text">If an engineer leaves, underperforms, or doesn't fit the team, you can find a replacement within 2 weeks at no cost. Response on the same day. No ticket queues.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================= STATS BAND ======================= -->
+    <section class="statband">
+      <div class="statband__deco" aria-hidden="true"></div>
+      <div class="shell statband__inner">
+        <div class="statband__copy">
+          <h2 class="statband__title">Scale Your Team, Not Your Hiring.</h2>
+          <p class="statband__lead">675+ in-house engineers across Java, Python, React, Node.js, Data Engineering.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#consult">Talk to Us <span class="ico-arrow" aria-hidden="true"></span></a>
+            <a class="btn btn--outline-light" href="#consult">Book a Call <span class="ico-arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
+
+        <div class="statband__cards">
+          <div class="scard">
+            <p class="scard__num">2,500+</p>
+            <p class="scard__label">Projects completed across 20+ years</p>
+          </div>
+          <div class="scard">
+            <p class="scard__num">94%</p>
+            <p class="scard__label">Engagements delivered on time</p>
+          </div>
+          <div class="scard scard--wide">
+            <ul class="scard__logos">
+              <li><img src="assets/img/rev-clutch.svg" alt="Clutch" width="28" height="28"></li>
+              <li><img src="assets/img/rev-g2.svg" alt="G2" width="28" height="28"></li>
+              <li><img src="assets/img/rev-goodfirms.svg" alt="GoodFirms" width="28" height="28"></li>
+              <li><img src="assets/img/rev-sitejabber.svg" alt="Sitejabber" width="28" height="28"></li>
+            </ul>
+            <div>
+              <p class="scard__num">4.8/5<span class="scard__star" aria-hidden="true">&#9733;</span></p>
+              <p class="scard__label">Client Rating on Clutch</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PROOF ======================= -->
+    <section class="section proof" id="proof">
+      <div class="shell">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow">Proof</p>
+            <h2 class="h2">Engineering teams extended, shipping on their roadmap</h2>
+          </div>
+          <p class="lead">
+            Two representative engagements. Each started as a Team Extension and
+            continued beyond the initial three months.
+          </p>
+        </div>
+
+        <div class="cases">
+          <article class="case case--featured">
+            <figure class="case__media">
+              <img src="assets/img/case-fintech.webp" alt="FinTrack Pro overview and team screens" width="1240" height="624" loading="lazy">
+            </figure>
+            <div class="case__body">
+              <p class="case__tag">SaaS / FinTech</p>
+              <h3 class="case__title">Series B FinTech Added 4 Backend Engineers Without Slowing an Active Release Cycle</h3>
+              <p class="case__text">Managing a designer, Shopify contractor, SEO consultant, and PPC agency separately was costing FreshThread 12 hours a week in coordination. 6 months after consolidating with PixelCrayons.</p>
+              <ul class="case__metrics">
+                <li><span class="case__num">4 engineers</span><span class="case__label">Added to an active team</span></li>
+                <li><span class="case__num">6 days</span><span class="case__label">Time to first PR merged</span></li>
+                <li><span class="case__num">18 mo</span><span class="case__label">Engagement duration</span></li>
+              </ul>
+              <a class="link-arrow" href="#consult">Read the case study <span class="ico-arrow" aria-hidden="true"></span></a>
+            </div>
+          </article>
+
+          <article class="case">
+            <figure class="case__media">
+              <img src="assets/img/case-health.webp" alt="Appointment booking and patient dashboard screens" width="1240" height="624" loading="lazy">
+            </figure>
+            <div class="case__body">
+              <p class="case__tag">ISV / Healthcare</p>
+              <h3 class="case__title">Healthcare ISV Scaled QA Automation Capacity by 300% in Three Weeks Ahead of HIPAA Audit</h3>
+              <p class="case__text">Orbit had hit their capacity ceiling. Turning away new clients wasn't sustainable, but taking on freelancers was producing inconsistent output.</p>
+              <ul class="case__metrics">
+                <li><span class="case__num">3&times;</span><span class="case__label">QA capacity increase</span></li>
+                <li><span class="case__num">21 days</span><span class="case__label">From brief to full capacity</span></li>
+                <li><span class="case__num">0</span><span class="case__label">Audit findings from augmented work</span></li>
+              </ul>
+              <a class="link-arrow" href="#consult">Read the case study <span class="ico-arrow" aria-hidden="true"></span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FAQ ======================= -->
+    <section class="section faq" id="faq">
+      <div class="faq__deco" aria-hidden="true"></div>
+      <div class="shell faq__grid">
+        <div class="faq__intro">
+          <h2 class="h2">Frequently Asked<br><em>Questions</em></h2>
+          <p class="lead">
+            Here is the list of some of the most common questions we hear before any
+            engagement. If your query is not listed here, contact us and we will get
+            back to you within 24 hours.
+          </p>
+        </div>
+
+        <div class="accordion" id="faqAccordion">
+          <div class="acc">
+            <button class="acc__btn" type="button" aria-expanded="false">
+              How quickly can engineers join our team?
+              <span class="acc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="acc__panel">
+              <p>A vetted shortlist arrives within 48 hours of the brief. Interviews typically run on day three or four, and a selected engineer is submitting their first pull request inside the opening week.</p>
+            </div>
+          </div>
+
+          <div class="acc">
+            <button class="acc__btn" type="button" aria-expanded="false">
+              Can we interview engineers before making a decision?
+              <span class="acc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="acc__panel">
+              <p>Always. You run a standard technical interview in your own format with no intermediaries on the call. If nobody in the first round fits, we re-shortlist at no additional cost.</p>
+            </div>
+          </div>
+
+          <!-- open by default, per the design -->
+          <div class="acc is-open">
+            <button class="acc__btn" type="button" aria-expanded="true">
+              How does billing work for Team Extension?
+              <span class="acc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="acc__panel" style="display:block">
+              <p>Billing is straightforward and based on the engineers you engage, with monthly invoicing and no long-term hiring commitments. You can scale your team up or down as project priorities change, giving you flexibility without the administrative burden of permanent hiring.</p>
+            </div>
+          </div>
+
+          <div class="acc">
+            <button class="acc__btn" type="button" aria-expanded="false">
+              What happens if an engineer leaves or isn't the right fit?
+              <span class="acc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="acc__panel">
+              <p>You can request a replacement within two weeks at no cost. We respond the same day, and there are no ticket queues to work through.</p>
+            </div>
+          </div>
+
+          <div class="acc">
+            <button class="acc__btn" type="button" aria-expanded="false">
+              Will engineers work within our existing tools and processes?
+              <span class="acc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="acc__panel">
+              <p>Yes. Engineers join your standups, work from your backlog, commit to your repositories and follow your release process. Nothing about your sprint board or governance needs to change.</p>
+            </div>
+          </div>
+
+          <div class="acc">
+            <button class="acc__btn" type="button" aria-expanded="false">
+              Is Team Extension the right engagement model for our team?
+              <span class="acc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="acc__panel">
+              <p>It fits teams who want to manage delivery themselves and simply need more capacity. If you would rather hand over sprint governance, compare it against Delivery Pods and Development Centres in the table above.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CTA BAND ======================= -->
+    <section class="ctaband">
+      <div class="ctaband__deco" aria-hidden="true"></div>
+      <div class="shell ctaband__inner">
+        <h2 class="ctaband__title">Extend your team with engineers who ship</h2>
+        <p class="ctaband__lead">A Delivery Pod is operational in under two weeks. The first sprint metric report is at the first weekly demo.</p>
+        <div class="btn-row btn-row--center">
+          <a class="btn btn--primary btn--sm" href="#consult">Talk to Us <span class="ico-arrow" aria-hidden="true"></span></a>
+          <a class="btn btn--outline-light btn--sm" href="#consult">Book a Call <span class="ico-arrow" aria-hidden="true"></span></a>
+        </div>
+        <p class="ctaband__note">30 minutes with a solution architect. No obligation.</p>
+      </div>
+    </section>
+
+    <!-- ======================= CONSULTATION ======================= -->
+    <section class="consult" id="consult">
+      <div class="consult__aside">
+        <div class="consult__aside-inner">
+          <ul class="quicklinks">
+            <li><a href="#consult"><svg class="qico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Book A Call</a></li>
+            <li><a href="#consult"><svg class="qico qico--wa" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp</a></li>
+            <li><a href="#consult"><svg class="qico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg> Email us</a></li>
+          </ul>
+
+          <h3 class="consult__aside-title">Startups &amp; Fortune 500+ companies</h3>
+
+          <ul class="usp">
+            <li>
+              <span class="usp__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-trophy"/></svg></span>
+              <span><strong>21+ years of experience</strong><small>We can handle projects</small></span>
+            </li>
+            <li>
+              <span class="usp__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-medal"/></svg></span>
+              <span><strong>2500+ satisfied customers</strong><small>Startups to Fortune 500.</small></span>
+            </li>
+            <li>
+              <span class="usp__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></span>
+              <span><strong>675+ in-house team</strong><small>Ensure your digital success.</small></span>
+            </li>
+          </ul>
+
+          <ul class="badges">
+            <li><img src="assets/img/partner-microsoft.svg" alt="Microsoft Silver Partner" width="94" height="40"></li>
+            <li><img src="assets/img/partner-aws.svg" alt="AWS Partner Network" width="94" height="40"></li>
+            <li><img src="assets/img/partner-google.svg" alt="Google Cloud Partner" width="94" height="40"></li>
+            <li><img src="assets/img/partner-clutch.svg" alt="Clutch 4.8" width="94" height="40"></li>
+            <li><img src="assets/img/badge-cmmi.svg" alt="CMMI Level 5" width="94" height="40"></li>
+            <li><img src="assets/img/badge-deloitte.svg" alt="Deloitte" width="94" height="40"></li>
+            <li><img src="assets/img/badge-great-place.svg" alt="Great Place To Work" width="94" height="40"></li>
+            <li><img src="assets/img/badge-retail.svg" alt="Indian Retail Awards" width="94" height="40"></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="consult__main">
+        <div class="consult__main-inner">
+          <h2 class="consult__title">Book Free Consultation</h2>
+          <p class="consult__lead">Guaranteed response within 8 business hours.</p>
+
+          <form class="cform" id="consultForm" novalidate>
+            <div class="cfield">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Enter Your Name" autocomplete="name" required>
+              <small class="cfield__error"></small>
+            </div>
+
+            <div class="cfield">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Enter Your Email" autocomplete="email" required>
+              <small class="cfield__error"></small>
+            </div>
+
+            <div class="cfield">
+              <label for="phone">Phone No.</label>
+              <div class="phone">
+                <span class="phone__cc">
+                  <span class="phone__flag" aria-hidden="true">&#127470;&#127475;</span> +91
+                  <span class="phone__caret" aria-hidden="true"></span>
+                </span>
+                <input type="tel" id="phone" name="phone" placeholder="(Optional)" autocomplete="tel">
+              </div>
+              <small class="cfield__error"></small>
+            </div>
+
+            <div class="cfield">
+              <label for="country">Select Country</label>
+              <select id="country" name="country">
+                <option value="">Select your Country</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>United Arab Emirates</option>
+                <option>India</option>
+                <option>Australia</option>
+              </select>
+              <small class="cfield__error"></small>
+            </div>
+
+            <div class="cfield cfield--full">
+              <label for="requirements">Your Requirements</label>
+              <div class="dropzone">
+                <textarea id="requirements" name="requirements" rows="4" required></textarea>
+                <p class="dropzone__hint">
+                  <label class="dropzone__browse" for="fileUpload">Browse</label> | Drop Files Here
+                  <input type="file" id="fileUpload" name="files" multiple hidden>
+                </p>
+              </div>
+              <small class="cfield__error"></small>
+            </div>
+
+            <div class="cfield cfield--full captcha-row">
+              <div class="captcha-wrap">
+                <div class="captcha">
+                  <span id="capA">9</span>
+                  <span aria-hidden="true">+</span>
+                  <span id="capB">7</span>
+                  <button class="captcha__refresh" type="button" id="capRefresh" aria-label="New question">&#8635;</button>
+                  <span aria-hidden="true">=</span>
+                  <label class="sr-only" for="capAnswer">Captcha answer</label>
+                  <input type="text" id="capAnswer" name="capAnswer" placeholder="??" inputmode="numeric" required>
+                </div>
+                <small class="cfield__error"></small>
+              </div>
+              <button class="btn btn--outline" type="submit">Enquire Now <span class="ico-arrow" aria-hidden="true"></span></button>
+            </div>
+
+            <p class="cform__status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="shell">
+      <ul class="offices">
+        <li>
+          <p class="offices__city"><img class="offices__flag" src="assets/img/flag-usa.png" alt="United States" width="96" height="96" loading="lazy"> New York, USA</p>
+          <p class="offices__addr">5900 Balcones Drive, STE 100, Austin , TX 78731</p>
+        </li>
+        <li>
+          <p class="offices__city"><img class="offices__flag" src="assets/img/flag-uk.png" alt="United Kingdom" width="96" height="96" loading="lazy"> London, UK</p>
+          <p class="offices__addr">167&ndash;169 Great Portland Street, 5th Floor, London W1W 5PF</p>
+        </li>
+        <li>
+          <p class="offices__city"><img class="offices__flag" src="assets/img/flag-uae.png" alt="United Arab Emirates" width="96" height="96" loading="lazy"> Dubai, UAE</p>
+          <p class="offices__addr">541, 8W, Level 5, Dubai Airport Free Zone</p>
+        </li>
+        <li>
+          <p class="offices__city"><img class="offices__flag" src="assets/img/flag-india.png" alt="India" width="96" height="96" loading="lazy"> Noida, India</p>
+          <p class="offices__addr">11th Floor, Max Square, Noida&ndash;Greater Noida Expy, Sector 129</p>
+        </li>
+      </ul>
+
+      <div class="fnav">
+        <nav class="fnav__col" aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">In Media</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Our Blog</a></li>
+            <li><a href="#">Clients &amp; Testimonials</a></li>
+          </ul>
+        </nav>
+
+        <nav class="fnav__col" aria-label="Our Expertise">
+          <h3>Our Expertise</h3>
+          <ul>
+            <li><a href="#">Software Product Engineering</a></li>
+            <li><a href="#">Application Development</a></li>
+            <li><a href="#">Staff Augmentation</a></li>
+            <li><a href="#">Cloud Services</a></li>
+            <li><a href="#">AI &amp; ML</a></li>
+          </ul>
+        </nav>
+
+        <nav class="fnav__col" aria-label="Hire Developers">
+          <h3>Hire Developers</h3>
+          <ul>
+            <li><a href="#">Hire AI Engineers</a></li>
+            <li><a href="#">Hire Backend Developers</a></li>
+            <li><a href="#">Hire Frontend Developers</a></li>
+            <li><a href="#">Hire Blockchain Developers</a></li>
+            <li><a href="#">Hire Mobile App Developers</a></li>
+          </ul>
+        </nav>
+
+        <nav class="fnav__col" aria-label="Solutions">
+          <h3>Solutions</h3>
+          <ul>
+            <li><a href="#">Offshore Development Center</a></li>
+            <li><a href="#">Offshore Software Development</a></li>
+            <li><a href="#">Nearshore Software Development</a></li>
+          </ul>
+
+          <!-- Sits in this column but is allowed to run past it: the track is
+               minmax(0, 1fr), so the row overflows visually without widening the
+               grid, which is how it reads as one line in the design. -->
+          <div class="follow">
+            <h3 class="fnav__follow">Follow Us</h3>
+            <ul class="social">
+              <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+              <li><a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-twitter"/></svg></a></li>
+              <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+              <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+              <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <nav class="fnav__col" aria-label="Clients We Serve">
+          <h3>Clients We Serve</h3>
+          <ul>
+            <li><a href="#">For Startups</a></li>
+            <li><a href="#">For Enterprises</a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+
+    <div class="fbar">
+      <div class="shell">
+        <p>Copyright &copy; 2004 - <span id="year">2026</span> ValueCoders. All Rights Reserved. A Vinove Company</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
